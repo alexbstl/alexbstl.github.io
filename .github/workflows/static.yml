@@ -31,6 +31,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      # Private pages (kept out of this public repo) are merged over the site
+      # root before upload: everything under site/ in the private repo.
+      - name: Merge private pages
+        env:
+          DEPLOY_KEY: ${{ secrets.PAGES_PRIVATE_DEPLOY_KEY }}
+        run: |
+          # Plain clone with the read-only deploy key (actions/checkout would
+          # first look the repo up through the API, which this job cannot see).
+          if [ -z "$DEPLOY_KEY" ]; then echo "::error::secret PAGES_PRIVATE_DEPLOY_KEY is empty or not set"; exit 1; fi
+          install -m 600 /dev/null "$RUNNER_TEMP/deploy_key"
+          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/deploy_key"
+          GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+            git clone --quiet --depth 1 git@github.com:alexbstl/pages-private.git "$RUNNER_TEMP/private" 2> "$RUNNER_TEMP/clone.err" \
+            || { echo "::error::clone failed: $(tr '\n' ' ' < "$RUNNER_TEMP/clone.err" | cut -c1-300)"; rm -f "$RUNNER_TEMP/deploy_key"; exit 1; }
+          rm -f "$RUNNER_TEMP/deploy_key"
+          cp -R "$RUNNER_TEMP/private/site/." .
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
