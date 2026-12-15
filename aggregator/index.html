@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portfolio Aggregator demo | Alexander Bernstein</title>
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex;
+        flex-direction: column;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #222;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3em 1.2em;
+        align-items: baseline;
+        padding: 10px 20px;
+        border-bottom: 1px solid #ddd;
+        line-height: 1.4;
+      }
+      header strong { font-size: 1.05em; }
+      header span { color: #555; font-size: 0.9em; }
+      header nav { margin-left: auto; font-size: 0.9em; white-space: nowrap; }
+      header nav a { margin-left: 1em; }
+      a { color: #0055aa; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      iframe { flex: 1; width: 100%; border: 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Portfolio Aggregator</strong>
+      <span>Live demo on a made-up portfolio. It can take a few seconds to wake up.</span>
+      <nav>
+        <a href="/">Alexander Bernstein</a>
+        <a href="https://github.com/alexbstl/portfolio-aggregator">Source</a>
+        <a href="https://portfolio-aggregator-demo.fly.dev">Open full page</a>
+      </nav>
+    </header>
+    <iframe src="https://portfolio-aggregator-demo.fly.dev/" title="Portfolio Aggregator demo"></iframe>
+  </body>
+</html>
